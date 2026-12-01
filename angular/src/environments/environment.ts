@@ -4,6 +4,7 @@
 
 export const environment = {
   production: false,
+  hubUrl: 'http://localhost:5000/hub/main',
   baseUrl: 'http://localhost:5000/api/'
 };
 

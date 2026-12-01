@@ -1,0 +1,25 @@
+name: Despliegue local
+on:
+  push:
+    branches: [master]
+permissions:
+  contents: read
+concurrency:
+  group: deploy-local
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.repository == 'Danaley7/ASP.NET-Core-Web-API-with-Angular-Basic-Crud'
+    runs-on: [self-hosted, linux]
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - name: Construir y levantar los servicios
+        env:
+          MSSQL_SA_PASSWORD: ${{ secrets.MSSQL_SA_PASSWORD }}
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}
+          REACT_APP_OKTA_ISSUER: ${{ vars.REACT_APP_OKTA_ISSUER }}
+          REACT_APP_OKTA_CLIENT_ID: ${{ vars.REACT_APP_OKTA_CLIENT_ID }}
+          OIDC_CONFIG_FILE: ${{ vars.OIDC_CONFIG_FILE }}
+        run: docker compose up -d --build --remove-orphans --wait --wait-timeout 180
